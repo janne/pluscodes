@@ -44,6 +44,19 @@ it('expands codes with 13 to 15 digits', () => {
   expect(expand('83JC+22XXQC4', refCoords)).toEqual('9FFW83JC+22XXQC4')
 })
 
+it('expands short codes with no digits before the separator', () => {
+  // Test case from the Open Location Code reference implementation
+  expect(expand('+2VX', { latitude: 51.3701125, longitude: -1.217765625 })).toEqual('9C3W9QCJ+2VX')
+  expect(expand('+XG', coords)).toEqual(code)
+  expect(expand('+XG', { latitude: 59.333, longitude: 18.118813 })).toEqual(code) // southward
+  expect(expand('+XGR7', coords)).toEqual('9FFW84J9+XGR7')
+})
+
+it('returns null for short codes with less than 2 digits after the separator', () => {
+  expect(expand('+', coords)).toEqual(null)
+  expect(expand('+X', coords)).toEqual(null)
+})
+
 it('returns null for short codes with padding', () => {
   expect(expand('8400+', coords)).toEqual(null)
   expect(expand('W800+', coords)).toEqual(null)

@@ -1,6 +1,7 @@
 import {
   isValidCoordinates,
   isValidCode,
+  isValidShortCode,
   digitToValue,
   valueToDigit,
   parseNum,
@@ -62,6 +63,28 @@ describe('isValidCode', () => {
     expect(isValidCode('9FFW84J9+XG234')).toBe(true)
     expect(isValidCode('9FFW84J9+XG2345')).toBe(true)
     expect(isValidCode('9FFW84J9+XG23456')).toBe(true)
+  })
+})
+
+describe('isValidShortCode', () => {
+  it('returns true for short codes', () => {
+    // Test cases from the Open Location Code reference implementation
+    expect(isValidShortCode('WC2345+G6')).toBe(true)
+    expect(isValidShortCode('2345+G6')).toBe(true)
+    expect(isValidShortCode('45+G6')).toBe(true)
+    expect(isValidShortCode('+G6')).toBe(true)
+    expect(isValidShortCode('84J9+')).toBe(true)
+  })
+
+  it('returns false for full and invalid codes', () => {
+    expect(isValidShortCode(undefined)).toBe(false)
+    expect(isValidShortCode('8FWC2345+G6')).toBe(false)
+    expect(isValidShortCode('+')).toBe(false)
+    expect(isValidShortCode('+G')).toBe(false)
+    expect(isValidShortCode('G+')).toBe(false)
+    expect(isValidShortCode('WC2345+G')).toBe(false)
+    expect(isValidShortCode('WC2300+G6')).toBe(false)
+    expect(isValidShortCode('WC2300+')).toBe(false)
   })
 })
 
