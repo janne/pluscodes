@@ -7,6 +7,9 @@ const digits = '23456789CFGHJMPQRVWX'
 const pair = `[${digits}]{2}`
 const pairOrZero = `([${digits}]|0){2}`
 const regexp = `^${pair}(${pairOrZero}){0,3}[+]([${digits}]{2,7})?$`
+// Short codes have 0, 2, 4 or 6 digits before the separator and no padding. With no digits
+// before it, like '+2VX', they need at least 2 after it
+const shortRegexp = `^((${pair}){1,3}[+]([${digits}]{2,7})?|[+][${digits}]{2,7})$`
 const numberRegexp = /^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?\s*$/
 
 export const isValidCoordinates = (subject: object): subject is Coordinates => {
@@ -18,6 +21,9 @@ export const isValidCoordinates = (subject: object): subject is Coordinates => {
 
 export const isValidCode = (subject: unknown): subject is string =>
   typeof subject === 'string' && Boolean(subject.match(regexp))
+
+export const isValidShortCode = (subject: unknown): subject is string =>
+  typeof subject === 'string' && Boolean(subject.match(shortRegexp))
 
 export const digitToValue = (x: string) => digits.indexOf(x)
 

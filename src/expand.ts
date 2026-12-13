@@ -1,6 +1,6 @@
 import encode from './encode'
 import decode from './decode'
-import { isValidCoordinates, isValidCode, parseNum, Coordinates } from './utils'
+import { isValidCoordinates, isValidCode, isValidShortCode, parseNum, Coordinates } from './utils'
 import { SEPARATOR_POSITION, LATITUDE_MAX, LONGITUDE_MAX } from './constants'
 
 // Move the decoded value by one cell towards the reference when it is more than half a cell
@@ -11,14 +11,14 @@ const adjust = (axis: number, ref: number, resolution: number, min = -Infinity, 
   return axis
 }
 
-const clipLatitude = (lat: number) => Math.min(Math.max(lat, -LATITUDE_MAX), LATITUDE_MAX)
+export const clipLatitude = (lat: number) => Math.min(Math.max(lat, -LATITUDE_MAX), LATITUDE_MAX)
 
-const normalizeLongitude = (lon: number) =>
+export const normalizeLongitude = (lon: number) =>
   ((((lon + LONGITUDE_MAX) % (2 * LONGITUDE_MAX)) + 2 * LONGITUDE_MAX) % (2 * LONGITUDE_MAX)) -
   LONGITUDE_MAX
 
 const expand = (shortCode: string, ref: Coordinates) => {
-  if (!isValidCode(shortCode)) return null
+  if (!isValidCode(shortCode) && !isValidShortCode(shortCode)) return null
   if (!isValidCoordinates(ref)) return null
 
   // Short codes omit digits from the start, so the separator tells how many are missing

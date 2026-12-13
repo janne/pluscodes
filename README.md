@@ -69,7 +69,7 @@ decode('9FFW84J9+XGR7Q44')
 const { shorten } = require('pluscodes')
 shorten('9FFW84J9+XG', { latitude: 59.329394, longitude: -162.068712 }) // '9FFW84J9+XG'
 shorten('9FFW84J9+XG', { latitude: 59.329394, longitude: 18.068712 }) // '84J9+XG'
-shorten('9FFW84J9+XG', { latitude: 59.332438, longitude: 18.118813 }) // 'J9+XG'
+shorten('9FFW84J9+XG', { latitude: 59.332438, longitude: 18.118813 }) // '+XG'
 ```
 
 ### Expanding short codes
@@ -79,6 +79,7 @@ const { expand } = require('pluscodes')
 expand('FW84J9+XG', { latitude: 59.329394, longitude: 18.068712 }) // '9FFW84J9+XG'
 expand('84J9+XG', { latitude: 59.329394, longitude: 18.068712 }) // '9FFW84J9+XG'
 expand('J9+XG', { latitude: 59.329394, longitude: 18.068712 }) // '9FFW83J9+XG'
+expand('+XG', { latitude: 59.332438, longitude: 18.118813 }) // '9FFW84J9+XG'
 ```
 
 ### Invalid input
