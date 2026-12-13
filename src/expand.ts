@@ -6,7 +6,7 @@ import { SEPARATOR_POSITION, LATITUDE_MAX, LONGITUDE_MAX } from './constants'
 // Move the decoded value by one cell towards the reference when it is more than half a cell
 // away, as long as the moved cell stays within [min, max]
 const adjust = (axis: number, ref: number, resolution: number, min = -Infinity, max = Infinity) => {
-  if (axis <= ref - resolution / 2 && axis + resolution <= max) return axis + resolution
+  if (axis < ref - resolution / 2 && axis + resolution <= max) return axis + resolution
   if (axis > ref + resolution / 2 && axis - resolution >= min) return axis - resolution
   return axis
 }

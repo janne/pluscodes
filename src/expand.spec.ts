@@ -66,3 +66,11 @@ it('normalizes the reference longitude', () => {
   expect(expand('W5H36M+9VGM', { latitude: 28.705625, longitude: -540 })).toEqual('72W5H36M+9VGM')
   expect(expand('84J9+XG', { latitude: 59.329394, longitude: 378.068712 })).toEqual('9FFW84J9+XG')
 })
+
+it('keeps the code when the reference is exactly half a cell away', () => {
+  // As in the reference implementation, a code is only moved when it is more than half a cell away
+  const latitude = 59.332438 // center of 9FFW84J9+XG
+  const longitude = 18.118813
+  expect(expand('84J9+XG', { latitude: latitude + 0.5, longitude })).toEqual('9FFW84J9+XG')
+  expect(expand('84J9+XG', { latitude: latitude - 0.5, longitude })).toEqual('9FCW84J9+XG')
+})
