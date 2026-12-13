@@ -2,8 +2,6 @@
 
 Implementation of [Open Location Codes](https://plus.codes) (Plus Codes) in JavaScript/TypeScript with full support for 2-15 digit precision.
 
-See a description with running code at [Runkit](https://runkit.com/janne/5bcba8213b24aa0012bc615b).
-
 ## Features
 
 - Encode coordinates to Plus Codes (2-15 digits)
@@ -83,6 +81,17 @@ expand('84J9+XG', { latitude: 59.329394, longitude: 18.068712 }) // '9FFW84J9+XG
 expand('J9+XG', { latitude: 59.329394, longitude: 18.068712 }) // '9FFW83J9+XG'
 ```
 
+### Invalid input
+
+All functions return `null` for invalid input, such as a malformed code, coordinates that aren't numbers, or an unsupported code length. Coordinates can also be given as numeric strings.
+
+```javascript
+encode({ latitude: '59.332438', longitude: '18.118813' }) // '9FFW84J9+XG'
+encode({ latitude: 'abc', longitude: 18.118813 }) // null
+encode({ latitude: 59.332438, longitude: 18.118813 }, 3) // null
+decode('9FFW84J9-XG') // null
+```
+
 ## Code Precision
 
 | Digits | Precision (lat × lon) | Example Use Case |
@@ -109,7 +118,7 @@ const coords: Coordinates = {
 }
 
 const code = encode(coords, 11) // '9FFW84J9+XGR'
-const location: DecodedLocation = decode(code)
+const location: DecodedLocation | null = code ? decode(code) : null
 ```
 
 ## Author
