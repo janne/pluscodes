@@ -19,6 +19,8 @@ export const isValidCoordinates = (subject: object): subject is Coordinates => {
   return Number.isFinite(parseNum(latitude)) && Number.isFinite(parseNum(longitude))
 }
 
+export const normalizeCode = (code: unknown) => (typeof code === 'string' ? code.toUpperCase() : '')
+
 export const isValidCode = (subject: unknown): subject is string =>
   typeof subject === 'string' && Boolean(subject.match(regexp))
 

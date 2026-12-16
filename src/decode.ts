@@ -1,4 +1,4 @@
-import { isValidCode, digitToValue } from './utils'
+import { normalizeCode, isValidCode, digitToValue } from './utils'
 import {
   ENCODING_BASE,
   PAIR_CODE_LENGTH,
@@ -96,7 +96,8 @@ const formatResolution = (value: number): number => {
   return Math.round(value * scale) / scale
 }
 
-const decode = (code: string): DecodedLocation | null => {
+const decode = (input: string): DecodedLocation | null => {
+  const code = normalizeCode(input)
   if (!isValidCode(code)) return null
 
   // Remove separator and split into digits

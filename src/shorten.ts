@@ -1,8 +1,6 @@
 import decode from './decode'
 import expand, { clipLatitude, normalizeLongitude } from './expand'
-import { Coordinates, parseNum } from './utils'
-
-const isValid = (subject: unknown) => typeof subject === 'string'
+import { normalizeCode, Coordinates, parseNum } from './utils'
 
 // Distance in degrees from the reference to the center of the code, on the axis where it is largest
 const getRange = (code: string, ref: Coordinates) => {
@@ -24,9 +22,9 @@ const shortenReducer =
     return range < resolution * 0.3 && expand(shortCode, ref) === fullCode ? shortCode : code
   }
 
-const shorten = (code: string, ref: Coordinates) => {
-  // expand returns full codes as they are, and null for an invalid code or reference
-  if (!isValid(code) || expand(code, ref) !== code) return null
+const shorten = (input: string, ref: Coordinates) => {
+  const code = normalizeCode(input)
+  if (expand(code, ref) !== code) return null
   return [2, 4, 6, 8].reduce(shortenReducer(code, ref, getRange(code, ref)), code)
 }
 

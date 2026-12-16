@@ -4,6 +4,13 @@ const coords = { latitude: 59.33125, longitude: 18.11875 }
 
 const code = '9FFW84J9+XG'
 
+it('expands full and short codes regardless of case', () => {
+  const ref = { latitude: 46.526, longitude: 7.976 }
+  expect(expand('8frCG2GG+gG', ref)).toBe('8FRCG2GG+GG')
+  expect(expand('8frcg2gg+gg', ref)).toBe('8FRCG2GG+GG')
+  expect(expand('g2gg+gg', ref)).toBe('8FRCG2GG+GG')
+})
+
 it('returns null for invalid codes', () => {
   expect(expand(undefined as any, coords)).toEqual(null)
   expect(expand(null as any, coords)).toEqual(null)

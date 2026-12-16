@@ -1,6 +1,6 @@
 import encode from './encode'
 import decode from './decode'
-import { isValidCoordinates, isValidCode, isValidShortCode, parseNum, Coordinates } from './utils'
+import { normalizeCode, isValidCoordinates, isValidCode, isValidShortCode, parseNum, Coordinates } from './utils'
 import { SEPARATOR_POSITION, LATITUDE_MAX, LONGITUDE_MAX } from './constants'
 
 // Move the decoded value by one cell towards the reference when it is more than half a cell
@@ -17,7 +17,8 @@ export const normalizeLongitude = (lon: number) =>
   ((((lon + LONGITUDE_MAX) % (2 * LONGITUDE_MAX)) + 2 * LONGITUDE_MAX) % (2 * LONGITUDE_MAX)) -
   LONGITUDE_MAX
 
-const expand = (shortCode: string, ref: Coordinates) => {
+const expand = (input: string, ref: Coordinates) => {
+  const shortCode = normalizeCode(input)
   if (!isValidCode(shortCode) && !isValidShortCode(shortCode)) return null
   if (!isValidCoordinates(ref)) return null
 

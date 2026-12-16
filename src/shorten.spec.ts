@@ -3,6 +3,10 @@ import shorten from './shorten'
 const ref = { latitude: 59.329394, longitude: 18.068712 }
 const code = '9FFW84J9+XG'
 
+it('shortens mixed-case codes to uppercase', () => {
+  expect(shorten('9fFw84j9+xG', ref)).toBe('84J9+XG')
+})
+
 it('returns null for non-string input', () => {
   expect(shorten(undefined as any, ref)).toEqual(null)
   expect(shorten(42 as any, ref)).toEqual(null)

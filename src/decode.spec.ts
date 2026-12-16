@@ -1,6 +1,10 @@
 import decode from './decode'
 import encode from './encode'
 
+it('decodes mixed-case pair and grid digits', () => {
+  expect(decode('9fFw84j9+xGr')).toEqual(decode('9FFW84J9+XGR'))
+})
+
 it('returns null for non-string input', () => {
   expect(decode(undefined as any)).toEqual(null)
   expect(decode(42 as any)).toEqual(null)
