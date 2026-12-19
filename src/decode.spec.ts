@@ -23,6 +23,19 @@ it('returns null for invalid digits', () => {
   expect(decode('  9FFW84J9+XG  ')).toEqual(null)
 })
 
+it('returns null for short codes', () => {
+  // Test cases from the Open Location Code reference implementation
+  expect(decode('2345+G6')).toEqual(null)
+  expect(decode('45+G6')).toEqual(null)
+})
+
+it('returns null for invalid padding', () => {
+  // Test cases from the Open Location Code reference implementation
+  expect(decode('8FWC2300+G6')).toEqual(null)
+  expect(decode('WC2300+')).toEqual(null)
+  expect(decode('84900000+')).toEqual(null)
+})
+
 it('decodes a 10 digit plus code', () => {
   expect(decode('9FFW84J9+XG')).toEqual({
     latitude: 59.332438,

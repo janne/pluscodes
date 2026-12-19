@@ -5,8 +5,10 @@ export type Coordinates = {
 
 const digits = '23456789CFGHJMPQRVWX'
 const pair = `[${digits}]{2}`
-const pairOrZero = `([${digits}]|0){2}`
-const regexp = `^${pair}(${pairOrZero}){0,3}[+]([${digits}]{2,7})?$`
+// Padding is only allowed in full codes: an even number of zeros right before the separator,
+// after at least 2 digits, with nothing after the separator
+const padded = `(${pair}000000|(${pair}){2}0000|(${pair}){3}00)[+]`
+const regexp = `^((${pair}){1,4}[+]([${digits}]{2,7})?|${padded})$`
 // Short codes have 0, 2, 4 or 6 digits before the separator and no padding. With no digits
 // before it, like '+2VX', they need at least 2 after it
 const shortRegexp = `^((${pair}){1,3}[+]([${digits}]{2,7})?|[+][${digits}]{2,7})$`

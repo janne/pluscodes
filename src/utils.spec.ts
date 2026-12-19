@@ -56,6 +56,18 @@ describe('isValidCode', () => {
     expect(isValidCode('  9FFW84J9+XG  ')).toBe(false)
   })
 
+  it('returns false for invalid padding', () => {
+    // Test cases from the Open Location Code reference implementation
+    expect(isValidCode('8FWC2300+G6')).toBe(false)
+    expect(isValidCode('WC2300+')).toBe(false)
+    expect(isValidCode('84900000+')).toBe(false)
+  })
+
+  it('returns true for valid padding', () => {
+    expect(isValidCode('8FWCX400+')).toBe(true)
+    expect(isValidCode('84000000+')).toBe(true)
+  })
+
   it('isValidCodes the plus code', () => {
     expect(isValidCode('9FFW84J9+XG')).toBe(true)
     expect(isValidCode('9FFW84J9+XG2')).toBe(true)
