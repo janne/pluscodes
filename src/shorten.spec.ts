@@ -17,6 +17,11 @@ it('returns null on invalid code', () => {
   expect(shorten('invalid', ref)).toEqual(null)
 })
 
+it('returns null for codes outside the valid latitude and longitude range', () => {
+  expect(shorten('F2222222+22', ref)).toEqual(null)
+  expect(shorten('2W222222+22', ref)).toEqual(null)
+})
+
 it('returns null on invalid reference', () => {
   expect(shorten(code, {} as any)).toEqual(null)
 })

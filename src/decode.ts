@@ -1,8 +1,7 @@
-import { normalizeCode, isValidCode, digitToValue } from './utils'
+import { normalizeCode, isFullCode, digitToValue } from './utils'
 import {
   ENCODING_BASE,
   PAIR_CODE_LENGTH,
-  SEPARATOR_POSITION,
   GRID_ROWS,
   GRID_COLUMNS,
   LATITUDE_MAX,
@@ -99,9 +98,8 @@ const formatResolution = (value: number): number => {
 
 const decode = (input: string): DecodedLocation | null => {
   const code = normalizeCode(input)
-  if (!isValidCode(code)) return null
   // Only full codes can be decoded, short codes must be expanded first
-  if (code.indexOf('+') !== SEPARATOR_POSITION) return null
+  if (!isFullCode(code)) return null
 
   // Remove separator and split into digits
   // Note: zeros are padding and should be removed when calculating resolution

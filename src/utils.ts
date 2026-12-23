@@ -1,3 +1,5 @@
+import { ENCODING_BASE, SEPARATOR_POSITION, LATITUDE_MAX, LONGITUDE_MAX } from './constants'
+
 export type Coordinates = {
   latitude: number | string
   longitude: number | string
@@ -25,6 +27,14 @@ export const normalizeCode = (code: unknown) => (typeof code === 'string' ? code
 
 export const isValidCode = (subject: unknown): subject is string =>
   typeof subject === 'string' && Boolean(subject.match(regexp))
+
+// Full codes have 8 digits before the separator. The first pair must also be on the map: latitude
+// only goes up to C (70 to 90 degrees) and longitude up to V (160 to 180 degrees)
+export const isFullCode = (subject: unknown): subject is string =>
+  isValidCode(subject) &&
+  subject.indexOf('+') === SEPARATOR_POSITION &&
+  digitToValue(subject[0]) * ENCODING_BASE < 2 * LATITUDE_MAX &&
+  digitToValue(subject[1]) * ENCODING_BASE < 2 * LONGITUDE_MAX
 
 export const isValidShortCode = (subject: unknown): subject is string =>
   typeof subject === 'string' && Boolean(subject.match(shortRegexp))
