@@ -1,6 +1,7 @@
 import {
   isValidCoordinates,
   isValidCode,
+  isFullCode,
   isValidShortCode,
   digitToValue,
   valueToDigit,
@@ -75,6 +76,25 @@ describe('isValidCode', () => {
     expect(isValidCode('9FFW84J9+XG234')).toBe(true)
     expect(isValidCode('9FFW84J9+XG2345')).toBe(true)
     expect(isValidCode('9FFW84J9+XG23456')).toBe(true)
+  })
+})
+
+describe('isFullCode', () => {
+  it('returns true for full codes', () => {
+    expect(isFullCode('9FFW84J9+XG')).toBe(true)
+    expect(isFullCode('8FWCX400+')).toBe(true)
+    expect(isFullCode('CVXXXXXX+XX')).toBe(true)
+  })
+
+  it('returns false for short and invalid codes', () => {
+    expect(isFullCode(undefined)).toBe(false)
+    expect(isFullCode('2345+G6')).toBe(false)
+    expect(isFullCode('8FWC2300+G6')).toBe(false)
+  })
+
+  it('returns false when the first pair is outside the valid range', () => {
+    expect(isFullCode('F2222222+22')).toBe(false)
+    expect(isFullCode('2W222222+22')).toBe(false)
   })
 })
 

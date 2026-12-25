@@ -36,6 +36,22 @@ it('returns null for invalid padding', () => {
   expect(decode('84900000+')).toEqual(null)
 })
 
+it('returns null for codes outside the valid latitude and longitude range', () => {
+  expect(decode('F2222222+22')).toEqual(null) // latitude 90
+  expect(decode('2W222222+22')).toEqual(null) // longitude 180
+  expect(decode('XX222222+22')).toEqual(null)
+  expect(decode('F2000000+')).toEqual(null)
+})
+
+it('decodes the last cell before latitude 90 and longitude 180', () => {
+  expect(decode('CVXXXXXX+XX')).toEqual({
+    latitude: 89.999938,
+    latitudeResolution: 0.000125,
+    longitude: 179.999938,
+    longitudeResolution: 0.000125,
+  })
+})
+
 it('decodes a 10 digit plus code', () => {
   expect(decode('9FFW84J9+XG')).toEqual({
     latitude: 59.332438,

@@ -17,6 +17,15 @@ it('returns null for invalid codes', () => {
   expect(expand('xyz', coords)).toEqual(null)
 })
 
+it('returns null for full codes outside the valid latitude and longitude range', () => {
+  expect(expand('F2222222+22', coords)).toEqual(null)
+  expect(expand('2W222222+22', coords)).toEqual(null)
+})
+
+it('expands short codes starting with digits that a full code cannot start with', () => {
+  expect(expand('XX2222+22', { latitude: 59.5, longitude: 19.5 })).toEqual('9FXX2222+22')
+})
+
 it('returns null for invalid reference', () => {
   expect(expand(code, {} as any)).toEqual(null)
 })
